@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ikigai — Small Steps, Big Change</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&family=Inter:wght@300;400&display=swap');
+
+        :root {
+            --salmon: #E8927C;
+            --coral: #D4735E;
+            --cream: #FFF8F0;
+            --warm-white: #FFFDFB;
+            --teal: #5B9A8B;
+            --soft-gold: #E8B86D;
+            --deep-brown: #3D2B1F;
+            --light-peach: #FDEEE6;
+            --muted-blue: #7BA7BC;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--deep-brown);
+            min-height: 100vh;
+        }
+
+        /* === HERO === */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(160deg, var(--salmon) 0%, var(--coral) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: var(--cream);
+            clip-path: ellipse(55% 100% at 50% 100%);
+        }
+
+        .hero-jp {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 5rem;
+            color: rgba(255,255,255,0.15);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            letter-spacing: 0.3em;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 300;
+            color: white;
+            line-height: 1.2;
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.8);
+            margin-top: 1.5rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === QUOTE === */
+        .quote {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--deep-brown);
+        }
+
+        .quote-author {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--coral);
+            letter-spacing: 0.05em;
+        }
+
+        .quote-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--salmon);
+            margin-bottom: 1.5rem;
+        }
+
+        .refresh-btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.6rem 1.4rem;
+            border: 1px solid var(--salmon);
+            border-radius: 30px;
+            background: transparent;
+            color: var(--salmon);
+            font-size: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            background: var(--salmon);
+            color: white;
+        }
+
+        .quote-fade {
+            transition: opacity 0.3s ease;
+        }
+
+        /* === SMALL STEPS === */
+        .steps {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem 2rem 6rem;
+        }
+
+        .steps h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 300;
+            text-align: center;
+            color: var(--deep-brown);
+            margin-bottom: 3rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .step-dot {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .step:nth-child(1) .step-dot { background: var(--salmon); }
+        .step:nth-child(2) .step-dot { background: var(--teal); }
+        .step:nth-child(3) .step-dot { background: var(--soft-gold); }
+        .step:nth-child(4) .step-dot { background: var(--muted-blue); }
+        .step:nth-child(5) .step-dot { background: var(--coral); }
+
+        .step-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--deep-brown);
+            margin-bottom: 0.3rem;
+        }
+
+        .step-content p {
+            font-size: 0.9rem;
+            color: var(--deep-brown);
+            opacity: 0.7;
+            line-height: 1.6;
+        }
+
+        /* === DIVIDER === */
+        .divider {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .divider span {
+            display: inline-block;
+            width: 60px;
+            height: 1px;
+            background: var(--salmon);
+            opacity: 0.4;
+        }
+
+        /* === IKIGAI CIRCLES === */
+        .ikigai-section {
+            text-align: center;
+            padding: 2rem 2rem 4rem;
+        }
+
+        .ikigai-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: var(--deep-brown);
+            margin-bottom: 3rem;
+        }
+
+        .ikigai-diagram {
+            position: relative;
+            width: 420px;
+            height: 420px;
+            margin: 0 auto;
+        }
+
+        .circle {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            opacity: 0.45;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-align: center;
+            color: white;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            mix-blend-mode: multiply;
+        }
+
+        .circle:hover { opacity: 0.7; transform: scale(1.03); }
+
+        .circle-love { background: var(--salmon); top: 0; left: 100px; }
+        .circle-good { background: var(--teal); top: 100px; left: 200px; }
+        .circle-paid { background: var(--soft-gold); top: 200px; left: 100px; color: var(--deep-brown); }
+        .circle-needs { background: var(--muted-blue); top: 100px; left: 0; }
+
+        .ikigai-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--deep-brown);
+            letter-spacing: 0.05em;
+            z-index: 2;
+        }
+
+        /* === 10 RULES === */
+        .rules-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .rules-tree {
+            flex-shrink: 0;
+            width: 260px;
+        }
+
+        .rules-tree svg {
+            width: 100%;
+            height: auto;
+        }
+
+        .rules-content {
+            flex: 1;
+        }
+
+        .rules-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: var(--deep-brown);
+            margin-bottom: 0.4rem;
+        }
+
+        .rules-content .subtitle {
+            font-size: 0.8rem;
+            color: var(--coral);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .rule {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid rgba(61, 43, 31, 0.07);
+        }
+
+        .rule:last-child { border-bottom: none; }
+
+        .rule-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--salmon);
+            flex-shrink: 0;
+            width: 1.8rem;
+            text-align: right;
+        }
+
+        .rule-text {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--deep-brown);
+        }
+
+        @media (max-width: 768px) {
+            .rules-section {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            .rules-tree { width: 180px; }
+        }
+
+        /* === CLOSING === */
+        .closing {
+            background: var(--light-peach);
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .closing .big-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
+            font-weight: 300;
+            color: var(--deep-brown);
+            line-height: 1.5;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .closing .small-text {
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--coral);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        /* === FOOTER === */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            font-size: 0.75rem;
+            color: var(--coral);
+            opacity: 0.6;
+        }
+
+        @media (max-width: 600px) {
+            .hero-jp { font-size: 3rem; }
+            .ikigai-diagram { transform: scale(0.7); margin: -2rem auto; }
+            .step { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Full-screen hero -->
+    <section class="hero">
+        <span class="hero-jp">生き甲斐</span>
+        <h1>Small steps.<br>Big change.</h1>
+        <p>Your Ikigai begins with one step today</p>
+    </section>
+
+    <!-- Daily Quote -->
+    <section class="quote">
+        <div class="quote-label">Today's Reflection</div>
+        <div class="quote-fade" id="quote-container">
+            <p class="quote-text" id="daily-quote"></p>
+            <p class="quote-author" id="quote-author"></p>
+        </div>
+        <button class="refresh-btn" id="refresh-quote" onclick="refreshQuote()">New quote</button>
+    </section>
+
+    <div class="divider"><span></span></div>
+
+    <!-- The Steps -->
+    <section class="steps">
+        <h2>One small thing, every day</h2>
+
+        <div class="step">
+            <div class="step-dot">1</div>
+            <div class="step-content">
+                <h3>Choose one thing</h3>
+                <p>Not ten. One. The smallest version of the life you want.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-dot">2</div>
+            <div class="step-content">
+                <h3>Make it tiny</h3>
+                <p>So small it feels almost silly. That's how you know it's right.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-dot">3</div>
+            <div class="step-content">
+                <h3>Show up daily</h3>
+                <p>Two minutes counts. Consistency rewires everything.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-dot">4</div>
+            <div class="step-content">
+                <h3>Trust the compound</h3>
+                <p>1% better each day = 37× better in a year. Patience is power.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-dot">5</div>
+            <div class="step-content">
+                <h3>Look back, not up</h3>
+                <p>Measure progress by where you were, not where others are.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"><span></span></div>
+
+    <!-- Ikigai Diagram -->
+    <section class="ikigai-section">
+        <h2>Find where your steps lead</h2>
+
+        <div class="ikigai-diagram">
+            <div class="circle circle-love">What you<br><strong>love</strong></div>
+            <div class="circle circle-good">What you're<br><strong>good at</strong></div>
+            <div class="circle circle-paid">What you can<br><strong>be paid for</strong></div>
+            <div class="circle circle-needs">What the world<br><strong>needs</strong></div>
+            <span class="ikigai-center">IKIGAI</span>
+        </div>
+    </section>
+
+    <div class="divider"><span></span></div>
+
+    <!-- 10 Rules of Ikigai -->
+    <section class="rules-section">
+        <!-- SVG Tree -->
+        <div class="rules-tree">
+            <svg viewBox="0 0 260 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Trunk -->
+                <path d="M125 400 C125 400, 120 340, 122 300 C124 260, 118 240, 125 220 C132 200, 128 180, 130 160"
+                      fill="none" stroke="#8B6914" stroke-width="8" stroke-linecap="round"/>
+                <path d="M130 160 C126 180, 134 200, 132 220 C130 240, 136 260, 138 300 C140 340, 135 400, 135 400"
+                      fill="none" stroke="#7A5C12" stroke-width="6" stroke-linecap="round"/>
+
+                <!-- Branches -->
+                <path d="M128 280 C110 260, 85 255, 65 260" fill="none" stroke="#8B6914" stroke-width="4" stroke-linecap="round"/>
+                <path d="M132 280 C150 260, 175 255, 195 260" fill="none" stroke="#8B6914" stroke-width="4" stroke-linecap="round"/>
+                <path d="M126 240 C108 225, 80 215, 55 220" fill="none" stroke="#7A5C12" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M134 240 C152 225, 180 215, 205 220" fill="none" stroke="#7A5C12" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M127 200 C112 185, 90 175, 70 172" fill="none" stroke="#7A5C12" stroke-width="3" stroke-linecap="round"/>
+                <path d="M133 200 C148 185, 170 175, 190 172" fill="none" stroke="#7A5C12" stroke-width="3" stroke-linecap="round"/>
+                <path d="M129 170 C118 155, 100 140, 85 130" fill="none" stroke="#6B4E10" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M131 170 C142 155, 160 140, 175 130" fill="none" stroke="#6B4E10" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- Canopy / Leaves - layered circles -->
+                <circle cx="65" cy="250" r="30" fill="#5B9A8B" opacity="0.4"/>
+                <circle cx="195" cy="250" r="30" fill="#5B9A8B" opacity="0.4"/>
+                <circle cx="55" cy="210" r="28" fill="#5B9A8B" opacity="0.45"/>
+                <circle cx="205" cy="210" r="28" fill="#5B9A8B" opacity="0.45"/>
+                <circle cx="70" cy="170" r="32" fill="#5B9A8B" opacity="0.5"/>
+                <circle cx="190" cy="170" r="32" fill="#5B9A8B" opacity="0.5"/>
+                <circle cx="85" cy="130" r="30" fill="#5B9A8B" opacity="0.5"/>
+                <circle cx="175" cy="130" r="30" fill="#5B9A8B" opacity="0.5"/>
+                <circle cx="105" cy="100" r="28" fill="#5B9A8B" opacity="0.55"/>
+                <circle cx="155" cy="100" r="28" fill="#5B9A8B" opacity="0.55"/>
+                <circle cx="130" cy="75" r="32" fill="#5B9A8B" opacity="0.55"/>
+                <circle cx="130" cy="140" r="25" fill="#5B9A8B" opacity="0.35"/>
+
+                <!-- Accent blossoms -->
+                <circle cx="80" cy="145" r="5" fill="#E8927C" opacity="0.7"/>
+                <circle cx="170" cy="120" r="4" fill="#E8927C" opacity="0.6"/>
+                <circle cx="140" cy="80" r="5" fill="#E8927C" opacity="0.7"/>
+                <circle cx="100" cy="105" r="4" fill="#E8927C" opacity="0.6"/>
+                <circle cx="160" cy="155" r="4.5" fill="#E8927C" opacity="0.65"/>
+                <circle cx="55" cy="195" r="4" fill="#E8B86D" opacity="0.6"/>
+                <circle cx="200" cy="195" r="3.5" fill="#E8B86D" opacity="0.6"/>
+                <circle cx="120" cy="65" r="3.5" fill="#E8B86D" opacity="0.7"/>
+                <circle cx="75" cy="240" r="3.5" fill="#E8927C" opacity="0.5"/>
+                <circle cx="185" cy="240" r="3" fill="#E8927C" opacity="0.5"/>
+
+                <!-- Roots -->
+                <path d="M120 395 C110 398, 90 399, 75 395" fill="none" stroke="#7A5C12" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+                <path d="M140 395 C150 398, 170 399, 185 395" fill="none" stroke="#7A5C12" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+                <path d="M125 400 C115 402, 100 400, 90 398" fill="none" stroke="#6B4E10" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+                <path d="M135 400 C145 402, 160 400, 170 398" fill="none" stroke="#6B4E10" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+            </svg>
+        </div>
+
+        <!-- Rules list -->
+        <div class="rules-content">
+            <h2>The 10 Rules of Ikigai</h2>
+            <p class="subtitle">From the elders of Okinawa</p>
+
+            <div class="rule">
+                <span class="rule-number">1</span>
+                <p class="rule-text">Stay active; don't retire. Those who give up the things they love doing lose their purpose in life.</p>
+            </div>
+            <div class="rule">
+                <span class="rule-number">2</span>
+                <p class="rule-text">Take it slow. Being in a hurry is inversely related to quality of life.</p>
+            </div>
+            <div class="rule">
+                <span class="rule-number">3</span>
+                <p class="rule-text">Don't fill your stomach. Eat until you are 80% full.</p>
+            </div>
+            <div class="rule">
+                <span class="rule-number">4</span>
+                <p class="rule-text">Surround yourself with good friends. They are the best elixir of life.</p>
+            </div>
+            <div class="rule">
+                <span class="rule-number">5</span>
+                <p class="rule-text">Get in shape for your next birthday. Water moves, it is alive. Stagnation is death.</p>
+            </div>
+            <div class="rule">
+                <span class="rule-number">6</span>
+                <p class="rule-text">Smile. A cheerful attitude is not only relaxing — it attracts more cheerfulness.</p>
+            </div>
+            <div class="rule">
+                <span class="rule-number">7</span>
+                <p class="rule-text">Reconnect with nature. We come from nature — we need to return to it regularly to recharge.</p>
+            </div>
+            <div class="rule">
+                <span class="rule-number">8</span>
+                <p class="rule-text">Give thanks. Gratitude for the people and things in your life will fill you with happiness each day.</p>
+            </div>
+            <div class="rule">
+                <span class="rule-number">9</span>
+                <p class="rule-text">Live in the moment. Stop regretting the past and fearing the future. Today is all you have.</p>
+            </div>
+            <div class="rule">
+                <span class="rule-number">10</span>
+                <p class="rule-text">Follow your ikigai. There is a passion inside you, a unique talent that gives meaning to your days. Follow it.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="closing">
+        <p class="big-text">You don't need to see the whole staircase.<br>Just take the first step.</p>
+        <p class="small-text">— Martin Luther King Jr.</p>
+    </section>
+
+    <footer>
+        千里の道も一歩から
+    </footer>
+
+    <script>
+        const quotes = [
+            { text: "Only staying active will make you want to live a hundred years.", author: "Japanese Proverb" },
+            { text: "There is a passion inside you, a unique talent that gives meaning to your days and drives you to share the best of yourself until the very end.", author: "Héctor García & Francesc Miralles" },
+            { text: "The happiest people are not the ones who achieve the most. They are the ones who spend more time than others in a state of flow.", author: "Héctor García" },
+            { text: "If you find something you love doing, the feeling of effort disappears.", author: "Héctor García" },
+            { text: "Our ikigai is different for all of us, but one thing we have in common is that we are all searching for meaning.", author: "Héctor García & Francesc Miralles" },
+            { text: "Concentrate on a single task at a time. This simple act of focusing can become meditation.", author: "Ikigai" },
+            { text: "What makes us nervous is not the action itself, but anticipating it.", author: "Ikigai" },
+            { text: "The secret to a long life is not to worry. And to keep your heart young — don't let it grow old.", author: "Okinawan Elder" },
+            { text: "Wabi-sabi teaches us to appreciate the beauty of imperfection.", author: "Japanese Philosophy" },
+            { text: "Kaizen: small, continuous improvements lead to remarkable results over time.", author: "Japanese Philosophy" },
+            { text: "Kintsugi teaches us that broken things can become more beautiful for having been broken.", author: "Japanese Philosophy" },
+            { text: "Ichigo ichie — treasure every encounter, for it will never recur.", author: "Japanese Philosophy" },
+            { text: "Fall seven times, stand up eight.", author: "Japanese Proverb" },
+            { text: "Do not hurry; do not stop.", author: "Japanese Proverb" },
+            { text: "The bamboo that bends is stronger than the oak that resists.", author: "Japanese Proverb" },
+            { text: "The flower that blooms in adversity is the rarest and most beautiful of all.", author: "Japanese Proverb" },
+            { text: "Vision without action is a daydream. Action without vision is a nightmare.", author: "Japanese Proverb" },
+            { text: "Beginning is easy; continuing is hard.", author: "Japanese Proverb" },
+            { text: "One kind word can warm three winter months.", author: "Japanese Proverb" },
+            { text: "He who has a why to live can bear almost any how.", author: "Friedrich Nietzsche" },
+            { text: "The purpose of life is not to be happy. It is to be useful, to be honorable, to be compassionate.", author: "Ralph Waldo Emerson" },
+            { text: "Everything can be taken from a man but one thing: the last of the human freedoms — to choose one's attitude.", author: "Viktor Frankl" },
+            { text: "Between stimulus and response there is a space. In that space is our power to choose our response.", author: "Viktor Frankl" },
+            { text: "The meaning of life is to find your gift. The purpose of life is to give it away.", author: "Pablo Picasso" },
+            { text: "Your work is to discover your world and then with all your heart give yourself to it.", author: "Buddha" },
+            { text: "The two most important days in your life are the day you are born and the day you find out why.", author: "Mark Twain" },
+            { text: "Don't ask what the world needs. Ask what makes you come alive, and go do it.", author: "Howard Thurman" },
+            { text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", author: "Aristotle" },
+            { text: "In the beginner's mind there are many possibilities, but in the expert's mind there are few.", author: "Shunryu Suzuki" },
+            { text: "Simplicity is the ultimate sophistication.", author: "Leonardo da Vinci" },
+            { text: "A journey of a thousand miles begins with a single step.", author: "Lao Tzu" },
+            { text: "Nature does not hurry, yet everything is accomplished.", author: "Lao Tzu" },
+            { text: "When I let go of what I am, I become what I might be.", author: "Lao Tzu" },
+            { text: "The obstacle is the path.", author: "Zen Proverb" },
+            { text: "Before enlightenment, chop wood, carry water. After enlightenment, chop wood, carry water.", author: "Zen Proverb" },
+            { text: "Sit quietly, doing nothing. Spring comes, and the grass grows by itself.", author: "Zen Proverb" },
+            { text: "When walking, walk. When eating, eat.", author: "Zen Proverb" },
+            { text: "The best moments in our lives are when we are stretched in a voluntary effort to accomplish something difficult and worthwhile.", author: "Mihaly Csikszentmihalyi" },
+            { text: "It is not that we have a short time to live, but that we waste a great deal of it.", author: "Seneca" },
+            { text: "Realize deeply that the present moment is all you have.", author: "Eckhart Tolle" },
+            { text: "Walk as if you are kissing the Earth with your feet.", author: "Thich Nhat Hanh" },
+            { text: "Drink your tea slowly and reverently, as if it is the axis on which the world earth revolves.", author: "Thich Nhat Hanh" },
+            { text: "The wound is the place where the Light enters you.", author: "Rumi" },
+            { text: "What you seek is seeking you.", author: "Rumi" },
+            { text: "Let yourself be silently drawn by the strange pull of what you really love. It will not lead you astray.", author: "Rumi" },
+            { text: "You are not a drop in the ocean. You are the entire ocean in a drop.", author: "Rumi" },
+            { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+            { text: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius" },
+            { text: "The man who moves a mountain begins by carrying away small stones.", author: "Confucius" },
+            { text: "Happiness is not something ready made. It comes from your own actions.", author: "Dalai Lama" },
+            { text: "Very little is needed to make a happy life; it is all within yourself, in your way of thinking.", author: "Marcus Aurelius" },
+            { text: "When you arise in the morning, think of what a precious privilege it is to be alive.", author: "Marcus Aurelius" },
+            { text: "Dwell on the beauty of life. Watch the stars, and see yourself running with them.", author: "Marcus Aurelius" },
+            { text: "The soul becomes dyed with the color of its thoughts.", author: "Marcus Aurelius" },
+            { text: "Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.", author: "Antoine de Saint-Exupéry" },
+            { text: "In the middle of difficulty lies opportunity.", author: "Albert Einstein" },
+            { text: "The quieter you become, the more you can hear.", author: "Ram Dass" },
+            { text: "Almost everything will work again if you unplug it for a few minutes, including you.", author: "Anne Lamott" },
+            { text: "Enjoy the little things, for one day you may look back and realize they were the big things.", author: "Robert Brault" },
+            { text: "Life isn't about finding yourself. Life is about creating yourself.", author: "George Bernard Shaw" },
+            { text: "Stop being who you were and become who you are.", author: "Paulo Coelho" }
+        ];
+
+        let currentIndex = 0;
+
+        function getDailyQuote() {
+            const now = new Date();
+            const start = new Date(now.getFullYear(), 0, 0);
+            const diff = now - start;
+            const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
+            currentIndex = dayOfYear % quotes.length;
+            return quotes[currentIndex];
+        }
+
+        function showQuote(quote) {
+            document.getElementById('daily-quote').textContent = quote.text;
+            document.getElementById('quote-author').textContent = '— ' + quote.author;
+        }
+
+        function refreshQuote() {
+            const container = document.getElementById('quote-container');
+            container.style.opacity = '0';
+
+            setTimeout(() => {
+                let newIndex;
+                do {
+                    newIndex = Math.floor(Math.random() * quotes.length);
+                } while (newIndex === currentIndex && quotes.length > 1);
+                currentIndex = newIndex;
+                showQuote(quotes[currentIndex]);
+                container.style.opacity = '1';
+            }, 300);
+        }
+
+        showQuote(getDailyQuote());
+    </script>
+
+</body>
+</html>
